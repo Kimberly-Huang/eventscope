@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EventScope — Financial Event Intelligence</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="logo">EventScope</div>
+      <div class="header-search">
+        <input id="ticker-input" type="text" placeholder="Search ticker (e.g. AAPL)" />
+        <button id="search-btn">Search</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Metric cards -->
+    <section class="metrics" id="metrics">
+      <div class="card metric-card">
+        <div class="metric-value" id="m-companies">—</div>
+        <div class="metric-label">Companies Tracked</div>
+      </div>
+      <div class="card metric-card">
+        <div class="metric-value" id="m-filings">—</div>
+        <div class="metric-label">Filings Processed</div>
+      </div>
+      <div class="card metric-card">
+        <div class="metric-value" id="m-events">—</div>
+        <div class="metric-label">Events Detected</div>
+      </div>
+      <div class="card metric-card">
+        <div class="metric-value" id="m-market">—</div>
+        <div class="metric-label">Market Data Points</div>
+      </div>
+    </section>
+
+    <!-- Charts row -->
+    <section class="charts-row">
+      <div class="card chart-card" id="price-card">
+        <h3 id="price-chart-title">Price + Events Timeline</h3>
+        <div class="chart-controls">
+          <select id="ticker-select">
+            <option value="">Select company…</option>
+          </select>
+        </div>
+        <canvas id="price-chart"></canvas>
+      </div>
+      <div class="card chart-card">
+        <h3>Events by Type</h3>
+        <canvas id="event-type-chart"></canvas>
+      </div>
+    </section>
+
+    <!-- Events table -->
+    <section class="card table-card">
+      <div class="table-header">
+        <h3>Event Feed</h3>
+        <div class="filters">
+          <select id="filter-type">
+            <option value="">All types</option>
+          </select>
+          <select id="filter-severity">
+            <option value="">All severities</option>
+            <option value="critical">Critical</option>
+            <option value="high">High</option>
+            <option value="medium">Medium</option>
+            <option value="low">Low</option>
+          </select>
+          <input type="date" id="filter-start" />
+          <input type="date" id="filter-end" />
+          <button id="apply-filters">Filter</button>
+        </div>
+      </div>
+      <div class="table-wrapper">
+        <table id="events-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Ticker</th>
+              <th>Type</th>
+              <th>Severity</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody id="events-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
