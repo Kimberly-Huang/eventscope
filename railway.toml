@@ -16,7 +16,11 @@
 
 [build]
 builder = "DOCKERFILE"
-dockerfilePath = "backend/Dockerfile"
+dockerfilePath = "Dockerfile"
+# rootDirectory tells Railway to use backend/ as the build context.
+# COPY instructions in the Dockerfile are then relative to backend/, matching
+# how `docker compose` works (which sets context: ./backend explicitly).
+rootDirectory = "backend"
 
 [deploy]
 startCommand = "uvicorn main:app --host 0.0.0.0 --port $PORT"
