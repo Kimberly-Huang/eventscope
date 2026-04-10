@@ -6,6 +6,9 @@
   <title>EventScope — Financial Event Intelligence</title>
   <link rel="stylesheet" href="style.css" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <!-- Runtime config: sets window.EVENTSCOPE_API_URL when served through nginx.
+       Missing in local dev (python http.server) — app.js falls back to localhost:8000. -->
+  <script src="/config.js" onerror="void 0"></script>
 </head>
 <body>
   <header>

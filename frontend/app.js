@@ -1,5 +1,21 @@
 /* EventScope — frontend JavaScript */
-const API = 'http://localhost:8000';
+
+/**
+ * API base URL — resolved in priority order:
+ *  1. window.EVENTSCOPE_API_URL  set by nginx envsubst at deploy time
+ *  2. /api                       when served through nginx proxy (any non-localhost origin)
+ *  3. http://localhost:8000      direct local dev via `python3 -m http.server 3000`
+ */
+const API = (() => {
+  if (typeof window.EVENTSCOPE_API_URL === 'string' && window.EVENTSCOPE_API_URL) {
+    return window.EVENTSCOPE_API_URL.replace(/\/$/, '');
+  }
+  if (window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
+    return '/api';
+  }
+  // Local dev: python http.server doesn't proxy, so hit FastAPI directly
+  return 'http://localhost:8000';
+})();
 
 let priceChart = null;
 let eventTypeChart = null;

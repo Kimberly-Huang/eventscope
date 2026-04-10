@@ -1,0 +1,26 @@
+# railway.toml — EventScope API service
+# Deploy guide: https://docs.railway.app
+#
+# Setup in Railway dashboard:
+#   1. Create a new project
+#   2. Add a PostgreSQL plugin  → DATABASE_URL is auto-injected
+#   3. Add a MongoDB plugin     → MONGO_URL is auto-injected
+#   4. Create service "api"     → root dir, this file is picked up
+#   5. Create service "frontend"→ root dir, Dockerfile = frontend/Dockerfile
+#      Set env var: API_URL = <Railway internal URL of the api service>
+#
+# Required env vars (set in Railway dashboard):
+#   ANTHROPIC_API_KEY   — for AI pipelines (optional if using rule-based only)
+#   POSTGRES_URL        — set automatically by Railway PostgreSQL plugin
+#   MONGO_URL           — set automatically by Railway MongoDB plugin
+
+[build]
+builder = "DOCKERFILE"
+dockerfilePath = "backend/Dockerfile"
+
+[deploy]
+startCommand = "uvicorn main:app --host 0.0.0.0 --port $PORT"
+healthcheckPath = "/health"
+healthcheckTimeout = 300
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 10
